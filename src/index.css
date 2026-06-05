@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  /* The Philosophers */
+  --color-nietzsche: #F59E0B;
+  --color-bataille: #BE123C;
+  --color-camus: #38BDF8;
+
+  /* The Environment */
+  --color-void: #09090B;
+  --color-parchment: #D4D4D8;
+  --color-stone: #27272A;
+
+  /* ==========================================
+     Animation Utilities (Must be inside @theme)
+     ========================================== */
+  --animate-fade-in: fade-in 1s ease-out forwards;
+  --animate-abyss-breathe: abyss-breathe 5s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes abyss-breathe {
+    0%, 100% { 
+      opacity: 0.2; 
+      transform: scale(0.95); 
+      filter: blur(2px); 
+    }
+    50% { 
+      opacity: 0.6; 
+      transform: scale(1.05); 
+      filter: blur(6px); 
+    }
+  }
+}
+
+/* Global Styles */
+@layer base {
+  body {
+    background-color: var(--color-void);
+    color: var(--color-parchment);
+    /* Adding a subtle grain or smooth rendering makes dark modes look premium */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Selection Color for that extra touch of detail */
+  ::selection {
+    background-color: var(--color-stone);
+    color: white;
+  }
+}
